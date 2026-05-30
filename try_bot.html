@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جرب البوت</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background-image: url('theme/pages.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: #2f5f53;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(15, 23, 42, .75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, .85);
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all .3s cubic-bezier(.4, 0, .2, 1);
+            padding: 10px 18px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: #00e5ff;
+            transition: width .3s ease;
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #fff;
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 60%;
+            box-shadow: 0 0 10px #00e5ff;
+        }
+
+        .cta-button {
+            text-decoration: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: .5px;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, .4), inset 0 1px 1px rgba(255, 255, 255, .3);
+            transition: all .3s ease;
+            border: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .content {
+            width: 90%;
+            max-width: 1450px;
+            margin: 0 auto;
+            padding: 75px 0;
+            text-align: center;
+        }
+
+        .label {
+            color: #c89c58;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .label::before {
+            content: "";
+            width: 42px;
+            height: 3px;
+            background: #c89c58;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #2f5f53;
+            font-size: 4rem;
+            margin: 18px 0 12px;
+            font-weight: 900;
+        }
+
+        .sub {
+            color: #5f6b65;
+            font-size: 1.15rem;
+            margin-bottom: 55px;
+        }
+
+        .bots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-bottom: 45px;
+        }
+
+        .bot-card {
+            background: rgba(255, 255, 255, .66);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(120, 150, 132, .18);
+            border-radius: 28px;
+            padding: 35px 25px;
+            cursor: pointer;
+            box-shadow: 0 18px 45px rgba(80, 100, 90, .10);
+            transition: .3s;
+        }
+
+        .bot-card.active,
+        .bot-card:hover {
+            transform: translateY(-7px);
+            border-color: #c89c58;
+        }
+
+        .bot-icon {
+            font-size: 46px;
+            margin-bottom: 15px;
+        }
+
+        .bot-card h2 {
+            margin: 0;
+            color: #2f5f53;
+            font-size: 1.3rem;
+        }
+
+        .bot-card p {
+            margin: 8px 0 0;
+            color: #5f846f;
+            font-weight: 700;
+        }
+
+        .chat-box {
+            max-width: 760px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, .68);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(120, 150, 132, .18);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 55px rgba(80, 100, 90, .12);
+            text-align: right;
+        }
+
+        .chat-header {
+            padding: 22px 28px;
+            border-bottom: 1px solid rgba(90, 120, 100, .16);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #c89c58;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .chat-title h2 {
+            margin: 0;
+            color: #2f5f53;
+            font-size: 1.25rem;
+        }
+
+        .status {
+            color: #5f846f;
+            font-size: .9rem;
+            font-weight: 700;
+        }
+
+        .chat-body {
+            padding: 28px;
+            min-height: 310px;
+        }
+
+        .bot-message {
+            background: rgba(47, 95, 83, .10);
+            color: #314b43;
+            padding: 18px 22px;
+            border-radius: 22px;
+            line-height: 2;
+            margin-bottom: 22px;
+        }
+
+        .questions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .question-btn {
+            border: none;
+            background: rgba(255, 255, 255, .72);
+            color: #2f5f53;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: right;
+            border: 1px solid rgba(120, 150, 132, .20);
+            transition: .3s;
+        }
+
+        .question-btn:hover {
+            background: #638976;
+            color: white;
+        }
+
+        .answer {
+            display: none;
+            background: rgba(200, 156, 88, .13);
+            border: 1px solid rgba(200, 156, 88, .25);
+            color: #314b43;
+            padding: 18px 22px;
+            border-radius: 22px;
+            line-height: 2;
+            font-weight: 700;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        .bots-wrapper {
+            background: rgba(255, 255, 255, .4);
+            backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(200, 156, 88, .3);
+            border-radius: 35px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 50px rgba(80, 100, 90, .08);
+        }
+
+        .chat-wrapper {
+            background: rgba(255, 255, 255, .4);
+            backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(200, 156, 88, .3);
+            border-radius: 35px;
+            padding: 35px;
+            box-shadow: 0 20px 50px rgba(80, 100, 90, .08);
+        }
+
+        @media(max-width:992px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                margin-bottom: 20px;
+                justify-content: center;
+            }
+
+            .bots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            h1 {
+                font-size: 2.7rem;
+            }
+        }
+
+        @media(max-width:600px) {
+            .bots {
+                grid-template-columns: 1fr;
+            }
+            .cta-button {
+                padding: 10px 20px;
+                font-size: 1.1rem;
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="about.html">عن المختبر</a></li>
+            <li><a href="goals.html">ألأهداف</a></li>
+            <li><a href="projects.html">المشاريع</a></li>
+            <li><a href="voting.html">التصويت</a></li>
+            <li><a href="try_bot.html" class="active">جرب البوت</a></li>
+            <li><a href="award.html">الجائزة</a></li>
+            <li><a href="supervision.html">الاشراف</a></li>
+        </ul>
+        <a href="add_bot.html" class="cta-button">أضف مشروع الشات بوت الخاص بك</a>
+    </nav>
+
+    <main class="content">
+
+        <div class="label">جرب البوت</div>
+        <h1>جرب أحد البوتات الآن</h1>
+        <p class="sub">اختر أحد مشاريع الشات بوت الطلابية وتفاعل معه مباشرة من هنا</p>
+
+        <div class="bots-wrapper">
+            <section class="bots">
+
+                <div class="bot-card active" onclick="selectBot('bullying')">
+                    <div class="bot-icon">🛡️</div>
+                    <h2>صوت آمن — مرافق ضد التنمر</h2>
+                    <p>التنمر</p>
+                </div>
+
+                <div class="bot-card" onclick="selectBot('stress')">
+                    <div class="bot-icon">🧘</div>
+                    <h2>عقل هادئ — تخفيف الضغط النفسي</h2>
+                    <p>الضغط النفسي والقلق</p>
+                </div>
+
+                <div class="bot-card" onclick="selectBot('belong')">
+                    <div class="bot-icon">🤝</div>
+                    <h2>بيلونج — محارب العزلة</h2>
+                    <p>العزلة الاجتماعية</p>
+                </div>
+
+            </section>
+        </div>
+
+        <div class="chat-wrapper">
+            <section class="chat-box">
+
+                <div class="chat-header">
+                    <div class="chat-icon" id="chatIcon">🛡️</div>
+                    <div class="chat-title">
+                        <h2 id="chatTitle">صوت آمن — مرافق ضد التنمر</h2>
+                        <div class="status">متصل الآن</div>
+                    </div>
+                </div>
+
+                <div class="chat-body">
+                    <div class="bot-message" id="welcomeText">
+                        مرحبا أنا صوت آمن أساعدك في موضوع التنمر داخل المدرسة بطريقة آمنة وسرية اختر أحد الأسئلة التالية
+                        لتجربة البوت
+                    </div>
+
+                    <div class="questions" id="questionsBox"></div>
+
+                    <div class="answer" id="answerBox"></div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const bots = {
+            bullying: {
+                icon: "🛡️",
+                title: "صوت آمن — مرافق ضد التنمر",
+                welcome: "مرحبا أنا صوت آمن أساعدك في موضوع التنمر داخل المدرسة بطريقة آمنة وسرية اختر أحد الأسئلة التالية لتجربة البوت",
+                questions: [
+                    {
+                        q: "ماذا أفعل إذا كان طالب يسخر مني كل يوم؟",
+                        a: "أولا أنت لست السبب فيما يحدث ولا تستحق السخرية. حاول توثيق ما يحدث بهدوء ثم تحدث مع شخص بالغ تثق به مثل المربي أو المرشد. يمكن أيضا الابتعاد عن المواجهة المباشرة وطلب الدعم من صديق قريب."
+                    },
+                    {
+                        q: "كيف أبلغ عن التنمر بدون أن يعرف الطلاب؟",
+                        a: "يمكنك التوجه للمرشد أو المعلم وطلب أن يبقى الحديث سريا قدر الإمكان. الأهم أن لا تبقى وحدك. الإبلاغ ليس ضعفا بل خطوة لحماية نفسك وحماية طلاب آخرين."
+                    },
+                    {
+                        q: "صديقي يتعرض للتنمر كيف أساعده؟",
+                        a: "اقترب منه وقل له إنك بجانبه. لا تدخل في شجار مع المتنمرين بل ساعده على الوصول لشخص مسؤول في المدرسة. وجودك معه قد يقلل شعوره بالخوف والوحدة."
+                    }
+                ]
+            },
+
+            stress: {
+                icon: "🧘",
+                title: "عقل هادئ — تخفيف الضغط النفسي",
+                welcome: "مرحبا أنا عقل هادئ أساعدك على التعامل مع الضغط والقلق بطريقة بسيطة وآمنة اختر أحد الأسئلة التالية لتجربة البوت",
+                questions: [
+                    {
+                        q: "عندي امتحانات كثيرة وأشعر بتوتر كبير ماذا أفعل؟",
+                        a: "ابدأ بتقسيم المهام إلى أجزاء صغيرة. اختر مادة واحدة فقط وادرسها لمدة 25 دقيقة ثم خذ استراحة قصيرة. خذ نفسا عميقا وذكّر نفسك أن التقدم البسيط أفضل من التوقف بسبب القلق."
+                    },
+                    {
+                        q: "لا أستطيع النوم بسبب التفكير الزائد",
+                        a: "قبل النوم اكتب الأفكار التي تشغلك في ورقة ثم أغلقها جانبا. جرّب تنفس 4 6: خذ شهيقا لأربع ثوان وزفيرا لست ثوان. ابتعد عن الهاتف قليلا وامنح جسمك إشارة للهدوء."
+                    },
+                    {
+                        q: "أشعر أنني سأفشل رغم أنني أدرس",
+                        a: "هذا الشعور شائع وقت الضغط لكنه ليس حقيقة. راجع ما أنجزته بالفعل واكتب ثلاث نقاط درستها. ركز على خطوة واحدة الآن بدلا من التفكير بالنتيجة كلها."
+                    }
+                ]
+            },
+
+            belong: {
+                icon: "🤝",
+                title: "بيلونج — محارب العزلة",
+                welcome: "مرحبا أنا بيلونج أساعدك في موضوع العزلة الاجتماعية وبناء روابط جديدة اختر أحد الأسئلة التالية لتجربة البوت",
+                questions: [
+                    {
+                        q: "أشعر أنني وحيد ولا أملك أصدقاء",
+                        a: "الشعور بالوحدة مؤلم لكن يمكن تغييره بخطوات صغيرة. حاول البدء بمحادثة بسيطة مع شخص قريب منك في الصف أو النشاط. اسأل عن شيء مشترك مثل درس أو هواية."
+                    },
+                    {
+                        q: "كيف أشارك في نشاط وأنا خجول؟",
+                        a: "ابدأ بدور بسيط لا يحتاج كلاما كثيرا مثل المساعدة في التنظيم أو التصوير أو الترتيب. المشاركة الصغيرة تكسر الحاجز وتفتح المجال لعلاقات جديدة."
+                    },
+                    {
+                        q: "أخاف أن يرفضني الآخرون إذا حاولت التقرب منهم",
+                        a: "الخوف من الرفض طبيعي جدا. جرّب الاقتراب من شخص واحد فقط وبطريقة بسيطة. ليس المطلوب أن يحبك الجميع بل أن تجد أشخاصا يشبهونك ويفهمونك."
+                    }
+                ]
+            }
+        };
+
+        let currentBot = "bullying";
+
+        function selectBot(botKey) {
+            currentBot = botKey;
+
+            document.querySelectorAll(".bot-card").forEach(card => card.classList.remove("active"));
+            event.currentTarget.classList.add("active");
+
+            const bot = bots[botKey];
+
+            document.getElementById("chatIcon").textContent = bot.icon;
+            document.getElementById("chatTitle").textContent = bot.title;
+            document.getElementById("welcomeText").textContent = bot.welcome;
+
+            const questionsBox = document.getElementById("questionsBox");
+            const answerBox = document.getElementById("answerBox");
+
+            answerBox.classList.remove("show");
+            answerBox.textContent = "";
+
+            questionsBox.innerHTML = "";
+
+            bot.questions.forEach((item, index) => {
+                const btn = document.createElement("button");
+                btn.className = "question-btn";
+                btn.textContent = item.q;
+                btn.onclick = () => showAnswer(index);
+                questionsBox.appendChild(btn);
+            });
+        }
+
+        function showAnswer(index) {
+            const answerBox = document.getElementById("answerBox");
+            answerBox.textContent = bots[currentBot].questions[index].a;
+            answerBox.classList.add("show");
+        }
+
+        selectBot("bullying");
+    </script>
+
+</body>
+
+</html>

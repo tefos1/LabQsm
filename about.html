@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عن المختبر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+body{
+    margin:0;
+    padding:0;
+    font-family:'Cairo',sans-serif;
+    background-image:url('theme/pages.png');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    background-repeat:no-repeat;
+    min-height:100vh;
+    color:#2f5f53;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:rgba(15,23,42,0.75);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.nav-links{
+    display:flex;
+    gap:10px;
+    list-style:none;
+    margin:0;
+    padding:0;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:rgba(255,255,255,0.85);
+    font-size:1.1rem;
+    font-weight:600;
+    transition:all .3s cubic-bezier(.4,0,.2,1);
+    padding:10px 18px;
+    border-radius:8px;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    bottom:2px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:3px;
+    background:#00e5ff;
+    transition:width .3s ease;
+    border-radius:3px;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:#ffffff;
+    background:rgba(255,255,255,0.08);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{
+    width:60%;
+    box-shadow:0 0 10px #00e5ff;
+}
+
+.cta-button{
+    text-decoration:none;
+    background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    color:white;
+    padding:12px 35px;
+    border-radius:12px;
+    font-size:1.3rem;
+    font-weight:700;
+    letter-spacing:.5px;
+    box-shadow:0 4px 15px rgba(118,75,162,.4), inset 0 1px 1px rgba(255,255,255,.3);
+    transition:all .3s ease;
+    border:1px solid rgba(255,255,255,.1);
+    animation:gentle-glow 2.5s infinite alternate;
+}
+
+.cta-button:hover{
+    transform:translateY(-2px);
+    background:linear-gradient(135deg,#768dec 0%,#895abf 100%);
+    box-shadow:0 8px 25px rgba(118,75,162,.6), inset 0 1px 1px rgba(255,255,255,.5);
+}
+
+@keyframes gentle-glow{
+    0%{box-shadow:0 4px 15px rgba(118,75,162,.3);}
+    100%{box-shadow:0 4px 25px rgba(137,90,191,.8),0 0 15px rgba(137,90,191,.6);}
+}
+
+.about-page{
+    width:90%;
+    max-width:1450px;
+    margin:0 auto;
+    padding:70px 0 55px;
+}
+
+.about-hero{
+    display:grid;
+    grid-template-columns:.95fr 1.05fr;
+    align-items:center;
+    gap:60px;
+}
+
+.about-image img{
+    width:100%;
+    max-width:560px;
+    display:block;
+    margin:auto;
+}
+
+.section-label{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    color:#c79c5b;
+    font-weight:900;
+    margin-bottom:18px;
+}
+
+.section-label::before{
+    content:"";
+    width:42px;
+    height:3px;
+    background:#c79c5b;
+    border-radius:5px;
+}
+
+.about-text h1{
+    font-size:4.2rem;
+    line-height:1.25;
+    margin:0 0 22px;
+    color:#2f5f53;
+    font-weight:900;
+}
+
+.about-text h1 span{
+    color:#789684;
+}
+
+.about-text p{
+    font-size:1.13rem;
+    color:#4f5f58;
+    line-height:2.15;
+    margin:0;
+}
+
+.about-text strong{
+    color:#5f846f;
+}
+
+.theory-cards{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:18px;
+    margin-top:34px;
+}
+
+.theory-card{
+    display:grid;
+    grid-template-columns:90px 1fr;
+    gap:18px;
+    align-items:center;
+    background:rgba(255,255,255,.62);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(120,150,132,.16);
+    border-radius:24px;
+    padding:22px 26px;
+    box-shadow:0 12px 35px rgba(80,100,90,.08);
+}
+
+.theory-card img{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+}
+
+.theory-card h3{
+    margin:0 0 7px;
+    color:#2f5f53;
+    font-size:1.35rem;
+}
+
+.theory-card p{
+    margin:0;
+    color:#596963;
+    font-size:1rem;
+    line-height:1.9;
+}
+
+.values{
+    margin-top:45px;
+    background:rgba(255,255,255,.65);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(120,150,132,.16);
+    border-radius:34px;
+    padding:25px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    box-shadow:0 15px 40px rgba(80,100,90,.09);
+}
+
+.value-box{
+    text-align:center;
+    padding:20px 10px;
+    border-left:1px solid rgba(90,120,100,.16);
+}
+
+.value-box:last-child{
+    border-left:none;
+}
+
+.value-box img{
+    width:62px;
+    height:62px;
+    object-fit:contain;
+    margin-bottom:10px;
+}
+
+.value-box h3{
+    margin:0;
+    font-size:1.15rem;
+    color:#2f5f53;
+}
+
+@media(max-width:992px){
+    .navbar{
+        flex-direction:column;
+        padding:15px 20px;
+    }
+
+    .nav-links{
+        margin-bottom:20px;
+        justify-content:center;
+    }
+
+    .about-hero{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .about-text h1{
+        font-size:3rem;
+    }
+
+    .theory-card{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .theory-card img{
+        margin:auto;
+    }
+
+    .values{
+        grid-template-columns:repeat(2, 1fr);
+    }
+
+    .value-box{
+        border-left:none;
+        border-bottom:1px solid rgba(90,120,100,.16);
+        padding-bottom: 15px;
+        margin-bottom: 10px;
+    }
+
+    .value-box:nth-last-child(-n+2){
+        border-bottom:none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+}
+
+@media(max-width:600px){
+    .values{
+        grid-template-columns:1fr;
+    }
+    .value-box{
+        border-bottom:1px solid rgba(90,120,100,.16);
+        padding-bottom: 15px;
+        margin-bottom: 10px;
+    }
+    .value-box:last-child{
+        border-bottom:none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    .cta-button{
+        padding: 10px 20px;
+        font-size: 1.1rem;
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="index.html">الصفحة الرئيسية</a></li>
+        <li><a href="about.html" class="active">عن المختبر</a></li>
+        <li><a href="goals.html">ألأهداف</a></li>
+        <li><a href="projects.html">المشاريع</a></li>
+        <li><a href="voting.html">التصويت</a></li>
+        <li><a href="try_bot.html">جرب البوت</a></li>
+        <li><a href="award.html">الجائزة</a></li>
+        <li><a href="supervision.html">الاشراف</a></li>
+    </ul>
+    <a href="add_bot.html" class="cta-button">أضف مشروع الشات بوت الخاص بك</a>
+</nav>
+
+<main class="about-page">
+
+    <section class="about-hero">
+
+        <div class="about-image">
+            <img src="theme/about-hero.png" alt="عن مختبر الذكاء الاصطناعي">
+        </div>
+
+        <div class="about-text">
+            <div class="section-label">عن المختبر</div>
+
+            <h1>
+                حيث يلتقي علم التربية
+                <br>
+                <span>بالذكاء الاصطناعي</span>
+            </h1>
+
+            <p>
+                مختبر الذكاء الاصطناعي مبادرة أكاديمية رائدة في كلية القاسمي
+                يتيح لطلاب مساق <strong>التطبيقات العملية في التربية غير المنهجية</strong>
+                بناء روبوتات محادثة ذكية تعالج قضايا اجتماعية حقيقية تمس المجتمع العربي
+            </p>
+
+            <div class="theory-cards">
+
+                <div class="theory-card">
+                    <img src="theme/icon-fist.png" alt="التربية النقدية">
+                    <div>
+                        <h3>التربية النقدية — فريري</h3>
+                        <p>
+                            الطلاب ليسوا متلقين بل صانعو تغيير يوظفون التكنولوجيا لخدمة مجتمعاتهم
+                            وتحرير الوعي النقدي
+                        </p>
+                    </div>
+                </div>
+
+                <div class="theory-card">
+                    <img src="theme/icon-microscope.png" alt="التعلم القائم على المشاريع">
+                    <div>
+                        <h3>التعلم القائم على المشاريع</h3>
+                        <p>
+                            كل روبوت هو مشروع حي مضمن في السياق المجتمعي من البحث والتصميم
+                            إلى النشر والتقييم
+                        </p>
+                    </div>
+                </div>
+
+                <div class="theory-card">
+                    <img src="theme/icon-globe.png" alt="نظرية رأس المال الاجتماعي">
+                    <div>
+                        <h3>نظرية رأس المال الاجتماعي</h3>
+                        <p>
+                            بناء شبكات الثقة والتضامن المجتمعي عبر أدوات ذكاء اصطناعي
+                            تعزز الروابط وتجسر الفجوات
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section class="values">
+
+        <div class="value-box">
+            <img src="theme/icon-handshake.png" alt="تمحور مجتمعي">
+            <h3>تمحور مجتمعي</h3>
+        </div>
+
+        <div class="value-box">
+            <img src="theme/icon-robot.png" alt="ابتكار رقمي">
+            <h3>ابتكار رقمي</h3>
+        </div>
+
+        <div class="value-box">
+            <img src="theme/icon-dialogue.png" alt="حوار تربوي">
+            <h3>حوار تربوي</h3>
+        </div>
+
+        <div class="value-box">
+            <img src="theme/icon-impact.png" alt="أثر اجتماعي">
+            <h3>أثر اجتماعي</h3>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التصويت لأفضل مشروع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+body{
+    margin:0;
+    padding:0;
+    font-family:'Cairo',sans-serif;
+    background-image:url('theme/pages.png');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    background-repeat:no-repeat;
+    min-height:100vh;
+    color:#2f5f53;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:rgba(15,23,42,.75); 
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    border-bottom:1px solid rgba(255,255,255,.1);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.nav-links{
+    display:flex;
+    gap:10px;
+    list-style:none;
+    margin:0;
+    padding:0;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:rgba(255,255,255,.85);
+    font-size:1.1rem;
+    font-weight:600;
+    transition:all .3s cubic-bezier(.4,0,.2,1);
+    padding:10px 18px;
+    border-radius:8px;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    bottom:2px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:3px;
+    background:#00e5ff;
+    transition:width .3s ease;
+    border-radius:3px;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:#fff;
+    background:rgba(255,255,255,.08);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{
+    width:60%;
+    box-shadow:0 0 10px #00e5ff;
+}
+
+.cta-button{
+    text-decoration:none;
+    background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    color:white;
+    padding:12px 35px;
+    border-radius:12px;
+    font-size:1.3rem;
+    font-weight:700;
+    letter-spacing:.5px;
+    box-shadow:0 4px 15px rgba(118,75,162,.4),inset 0 1px 1px rgba(255,255,255,.3);
+    transition:all .3s ease;
+    border:1px solid rgba(255,255,255,.1);
+    animation:gentle-glow 2.5s infinite alternate;
+}
+
+.cta-button:hover{
+    transform:translateY(-2px);
+    background:linear-gradient(135deg,#768dec 0%,#895abf 100%);
+    box-shadow:0 8px 25px rgba(118,75,162,.6),inset 0 1px 1px rgba(255,255,255,.5);
+}
+
+@keyframes gentle-glow{
+    0%{box-shadow:0 4px 15px rgba(118,75,162,.3);}
+    100%{box-shadow:0 4px 25px rgba(137,90,191,.8),0 0 15px rgba(137,90,191,.6);}
+}
+
+.content{
+    width:90%;
+    max-width:1450px;
+    margin:0 auto;
+    padding:80px 0;
+}
+
+.section-head{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.label{
+    color:#c89c58;
+    font-weight:900;
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+}
+
+.label::before{
+    content:"";
+    width:42px;
+    height:3px;
+    background:#c89c58;
+    border-radius:10px;
+}
+
+.section-head h1{
+    margin:18px 0;
+    font-size:4rem;
+    color:#2f5f53;
+    font-weight:900;
+}
+
+.section-head p{
+    color:#5f6b65;
+    font-size:1.15rem;
+    margin:0;
+}
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+}
+
+.project-card{
+    background:rgba(255,255,255,.66);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(120,150,132,.18);
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 18px 45px rgba(80,100,90,.11);
+    transition:.3s;
+    text-align: center;
+}
+
+.project-card:hover{
+    transform:translateY(-8px);
+}
+
+.card-top{
+    height:145px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.card-top span{
+    position:absolute;
+    top:18px;
+    right:18px;
+    background:rgba(255,255,255,.6);
+    color:#9b7a35;
+    border:1px solid rgba(200,156,88,.35);
+    padding:6px 16px;
+    border-radius:50px;
+    font-size:.82rem;
+    font-weight:800;
+}
+
+.card-icon{
+    font-size:52px;
+}
+
+.c1{background:linear-gradient(135deg,rgba(92,35,35,.8),rgba(47,95,83,.25));}
+.c2{background:linear-gradient(135deg,rgba(39,91,70,.8),rgba(47,95,83,.25));}
+.c3{background:linear-gradient(135deg,rgba(45,61,130,.8),rgba(47,95,83,.25));}
+.c4{background:linear-gradient(135deg,rgba(100,71,32,.8),rgba(47,95,83,.25));}
+.c5{background:linear-gradient(135deg,rgba(46,88,107,.8),rgba(47,95,83,.25));}
+.c6{background:linear-gradient(135deg,rgba(93,41,105,.8),rgba(47,95,83,.25));}
+
+.card-body{
+    padding:26px;
+}
+
+.audience{
+    color:#5f846f;
+    font-size:.9rem;
+    font-weight:700;
+}
+
+.card-body h2{
+    color:#2f5f53;
+    margin:10px 0 12px;
+    font-size:1.35rem;
+    font-weight:900;
+}
+
+.card-body p{
+    color:#58645f;
+    line-height:1.9;
+    font-size:.96rem;
+    margin:0 0 22px;
+}
+
+.vote-count {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #c89c58;
+    margin: 15px 0;
+}
+
+.vote-text {
+    font-size: 1rem;
+    color: #5f846f;
+    margin-right: 5px;
+}
+
+.team{
+    border-top:1px solid rgba(90,120,100,.18);
+    margin-top:18px;
+    padding-top:14px;
+    color:#6b756f;
+    font-size:.9rem;
+    text-align: right;
+}
+
+.btn{
+    border:none;
+    cursor:pointer;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:50px;
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:1rem;
+    width: 100%;
+    transition: .3s;
+}
+
+.vote-btn{
+    background:#638976;
+    color:white;
+    box-shadow:0 8px 20px rgba(99,137,118,.3);
+}
+
+.vote-btn:hover {
+    background: #4f7361;
+    transform: scale(1.02);
+}
+
+.vote-btn:disabled {
+    background: #ccc !important;
+    color: #666 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    cursor: not-allowed;
+}
+
+/* Toast Notification System Styles */
+.toast-container {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+    pointer-events: none;
+}
+.toast {
+    background: rgba(15, 23, 42, 0.9);
+    color: white;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 16px 24px;
+    border-radius: 16px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    min-width: 300px;
+    max-width: 450px;
+    direction: rtl;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+    pointer-events: auto;
+}
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+.toast-icon {
+    font-size: 1.4rem;
+}
+.toast-success {
+    border-left: 5px solid #638976;
+}
+.toast-error {
+    border-left: 5px solid #ff4a4a;
+}
+.toast-info {
+    border-left: 5px solid #00e5ff;
+}
+
+.leaders-section {
+    margin-top: 80px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 40px;
+    padding: 60px 40px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.leaderboard {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.leader-card {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    position: relative;
+    width: 30%;
+    border: 2px solid transparent;
+}
+
+.leader-card h3 {
+    color: #2f5f53;
+    font-size: 1.2rem;
+    margin: 15px 0 5px;
+}
+
+.leader-card .category {
+    color: #5f846f;
+    font-size: 0.9rem;
+}
+
+.leader-card .votes {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #c89c58;
+    margin-top: 15px;
+}
+
+.leader-card .votes span {
+    font-size: 1rem;
+    color: #888;
+}
+
+.medal {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem;
+    background: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* الترتيب الأول */
+.rank-1 {
+    transform: scale(1.1);
+    z-index: 10;
+    border-color: #ffd700;
+    background: linear-gradient(to bottom, #fff9e6, #ffffff);
+}
+.rank-1 .medal { border: 3px solid #ffd700; }
+.rank-1 .medal::after { content: "🥇"; }
+
+/* الترتيب الثاني */
+.rank-2 {
+    border-color: #c0c0c0;
+    background: linear-gradient(to bottom, #f5f5f5, #ffffff);
+}
+.rank-2 .medal { border: 3px solid #c0c0c0; }
+.rank-2 .medal::after { content: "🥈"; }
+
+/* الترتيب الثالث */
+.rank-3 {
+    border-color: #cd7f32;
+    background: linear-gradient(to bottom, #fff0e6, #ffffff);
+}
+.rank-3 .medal { border: 3px solid #cd7f32; }
+.rank-3 .medal::after { content: "🥉"; }
+
+.leader-icon {
+    font-size: 40px;
+    margin-top: 20px;
+}
+
+@media(max-width:992px){
+    .navbar{
+        flex-direction:column;
+        padding:15px 20px;
+    }
+
+    .nav-links{
+        margin-bottom:20px;
+        justify-content:center;
+    }
+
+    .projects-grid{
+        grid-template-columns:repeat(2, 1fr);
+    }
+
+    .section-head h1{
+        font-size:2.7rem;
+    }
+
+    .leaderboard {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .leader-card {
+        width: 100%;
+        margin-bottom: 40px;
+    }
+
+    .rank-1 {
+        order: -1;
+        transform: scale(1);
+    }
+}
+
+@media(max-width:600px){
+    .projects-grid{
+        grid-template-columns:1fr;
+    }
+    .cta-button{
+        padding: 10px 20px;
+        font-size: 1.1rem;
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="index.html">الصفحة الرئيسية</a></li>
+        <li><a href="about.html">عن المختبر</a></li>
+        <li><a href="goals.html">ألأهداف</a></li>
+        <li><a href="projects.html">المشاريع</a></li>
+        <li><a href="voting.html" class="active">التصويت</a></li>
+        <li><a href="try_bot.html">جرب البوت</a></li>
+        <li><a href="award.html">الجائزة</a></li>
+        <li><a href="supervision.html">الاشراف</a></li>
+    </ul>
+    <a href="add_bot.html" class="cta-button">أضف مشروع الشات بوت الخاص بك</a>
+</nav>
+
+<main class="content">
+
+<section>
+    <div class="section-head">
+        <div class="label">التصويت</div>
+        <h1>التصويت لأفضل مشروع</h1>
+        <p>شارك في اختيار أفضل مشروع شات بوت طلابي يعالج مشكلة مجتمعية باستخدام الذكاء الاصطناعي.</p>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+        <div style="grid-column: 1/-1; text-align: center; padding: 50px; font-size: 1.2rem; color: #2f5f53;">جاري تحميل المشاريع...</div>
+    </div>
+</section>
+
+<section class="leaders-section">
+    <div class="section-head">
+        <div class="label">المتصدّرون</div>
+        <h1>المشاريع الأعلى تصويتًا</h1>
+        <p>المشاريع التي نالت أعلى ثقة وتفضيل من زوّار المنصة.</p>
+    </div>
+
+    <div class="leaderboard" id="leaderboardBox">
+        <div style="text-align: center; padding: 20px; color: #2f5f53; width: 100%;">جاري تحميل المتصدرين...</div>
+    </div>
+</section>
+
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDLsHL4y1o2Ba6tWSipYLewoFJCU9Xjyyc",
+  authDomain: "labqsm-8ab5e.firebaseapp.com",
+  databaseURL: "https://labqsm-8ab5e-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "labqsm-8ab5e",
+  storageBucket: "labqsm-8ab5e.firebasestorage.app",
+  messagingSenderId: "135330232938",
+  appId: "1:135330232938:web:7e764c743bf49e97f86813",
+  measurementId: "G-S25T2PN52R"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const auth = firebase.auth();
+
+let userUid = null;
+let hasVoted = localStorage.getItem("votedProjectId") !== null;
+let votedProjectId = localStorage.getItem("votedProjectId");
+let localProjects = {};
+
+const defaultProjects = {
+    "project1": {
+        title: "صوت آمن — مرافق ضد التنمّر",
+        target: "طلاب المرحلة الإعدادية (١١–١٤ عاماً)",
+        issue: "التنمر",
+        description: "روبوت محادثة يساعد الطلاب على الإبلاغ عن التنمّر في بيئة سرية وآمنة، ويربطهم بالمرشدين التربويين واستراتيجيات التكيّف النفسي.",
+        goal: "خلق نقطة تواصل أولى سرية لضحايا التنمّر تُقلّل الخوف من الإبلاغ وتبني المرونة النفسية.",
+        dialogue: "👤 المستخدم: يسخر منّي أحدهم دائماً ولا أعرف ماذا أفعل.\n🤖 الشات بوت: أنا آسف لما تمرّ به. تستحق أن تشعر بالأمان في مدرستك. هل تخبرني أكثر عمّا يحدث؟ أنا هنا للاستماع.",
+        initiative: "ورش \"دوائر الأمان\" الأسبوعية في المدارس بالشراكة مع المرشدين.",
+        botLink: "https://example.com",
+        coverImage: "theme/project1.png",
+        votes: 0,
+        team: "نور منصور، ريم خطيب، ياسمين سعد",
+        createdAt: Date.now() - 500000
+    },
+    "project2": {
+        title: "عقل هادئ — تخفيف الضغط النفسي",
+        target: "طلاب المرحلة الثانوية والجامعية",
+        issue: "الضغط النفسي والقلق",
+        description: "روبوت مستوحى من العلاج المعرفي السلوكي يساعد الطلاب على تحديد مسبّبات الضغط وممارسة تقنيات اليقظة الذهنية خلال موسم الامتحانات.",
+        goal: "إتاحة أدوات الإسعاف النفسي للطلاب للحدّ من التسرّب الجامعي الناتج عن القلق.",
+        dialogue: "👤 المستخدم: عندي ثلاثة امتحانات غداً ولا أستطيع التوقّف عن الذعر.\n🤖 الشات بوت: هذا الضغط حقيقي. لنأخذ نفَساً معاً أولاً. شهيق لأربعة... وزفير لستة. الآن أيّ امتحان يبدو أسهل في البدء؟",
+        initiative: "نشر الروبوت على بوابات الجامعة مع جلسات تأمّل شهرية.",
+        botLink: "https://example.com",
+        coverImage: "theme/project2.png",
+        votes: 0,
+        team: "هنا زريق، لينا بشارة، سناء طه",
+        createdAt: Date.now() - 400000
+    },
+    "project3": {
+        title: "بيلونج — محارب العزلة",
+        target: "شباب ١٤–٢٢ عاماً في المجتمعات المهمَّشة",
+        issue: "العزلة الاجتماعية",
+        description: "يربط الروبوت الشباب المعزول بالفعاليات المجتمعية وفرص التطوّع ومجموعات الأقران عبر الذكاء الاصطناعي التحادثي.",
+        goal: "جسر اجتماعي يترجم الاهتمامات الفردية إلى روابط مجتمعية ذات معنى.",
+        dialogue: "👤 المستخدم: لا أصدقاء لي وأشعر بالوحدة دائماً.\n🤖 الشات بوت: الشعور بالوحدة من أصعب المشاعر. أنت لستَ غير مرئيّ. أخبرني — ما شيء واحد تستمتع به؟",
+        initiative: "مقاهي التواصل الشهرية بالشراكة مع مراكز الشباب.",
+        botLink: "https://example.com",
+        coverImage: "theme/project3.png",
+        votes: 0,
+        team: "أمل حداد، دينا نصّار",
+        createdAt: Date.now() - 300000
+    },
+    "project4": {
+        title: "جذور — بناء الانتماء",
+        target: "الأسر الجديدة في المجتمعات العربية",
+        issue: "ضعف الانتماء",
+        description: "يساعد الأسر المنتقلة على اكتشاف التقاليد المحلية وقادة المجتمع عبر حوار ذكي يُسهّل الاندماج.",
+        goal: "تسريع الاندماج الاجتماعي للأسر الجديدة بربطها بالموروث الثقافي.",
+        dialogue: "👤 المستخدم: انتقلنا للتو ونشعر أننا لا ننتمي.\n🤖 الشات بوت: أهلاً بكم! ما الذي يعني \"الانتماء\" لكم؟ لنجده معاً.",
+        initiative: "حزمة الترحيب المجتمعي بالتعاون مع البلدية.",
+        botLink: "https://example.com",
+        coverImage: "theme/project4.png",
+        votes: 0,
+        team: "مريم عوض، فاطمة سليمان، رلى عطية، ديما قسيس",
+        createdAt: Date.now() - 200000
+    },
+    "project5": {
+        title: "شرارة مدنية — تعزيز المشاركة",
+        target: "شباب ١٨–٣٠ عاماً في البلدات العربية",
+        issue: "ضعف المشاركة المجتمعية",
+        description: "يُخفّض الروبوت الحواجز أمام المشاركة المدنية مساعداً الشباب في فهم صنع القرار المحلي.",
+        goal: "تحويل أفراد المجتمع السلبيين إلى مشاركين مدنيين فاعلين.",
+        dialogue: "👤 المستخدم: أريد مساعدة مجتمعي لكنني لا أعرف من أين أبدأ.\n🤖 الشات بوت: هذه الرغبة هي بالضبط ما تحتاجه المجتمعات. هل أنت أقرب للعمل مع الأطفال أم البيئة؟",
+        initiative: "\"ساعات العمل المدني\" الشهرية مع تتبّع الأثر.",
+        botLink: "https://example.com",
+        coverImage: "theme/project5.png",
+        votes: 0,
+        team: "عمر بدران، خليل يوسف، باسم عيسى",
+        createdAt: Date.now() - 100000
+    },
+    "project6": {
+        title: "أبقِهم — منع التسرّب المدرسي",
+        target: "طلاب ثانوية في خطر مع ذويهم",
+        issue: "التسرّب المدرسي",
+        description: "يُحدّد الروبوت إشارات الإنذار المبكر لخطر التسرّب عبر حوار تعاطفي ويربط الطلاب بموارد المدرسة.",
+        goal: "طبقة تدخّل مبكر تصطاد الطلاب قبل سقوطهم من النظام التعليمي.",
+        dialogue: "👤 المستخدم: أظنني سأترك المدرسة، لا معنى لها.\n🤖 الشات بوت: أسمع شيئاً مهماً خلف هذه الكلمات. أنت مُنهَك، لستَ منتهياً. ما الذي جعل المدرسة تبدو عديمة المعنى؟",
+        initiative: "نظام إنذار يُنبّه المرشد المدرسي حين يُبلّغ طالب عن انفصال متكرر.",
+        botLink: "https://example.com",
+        coverImage: "theme/project6.png",
+        votes: 0,
+        team: "نادية كرمان، سارة حبيب، أماني زيدان",
+        createdAt: Date.now()
+    }
+};
+
+// Toast Notification System
+function showToast(message, type = 'success') {
+    const container = document.getElementById("toastContainer");
+    if (!container) return;
+    
+    const toast = document.createElement("div");
+    toast.className = `toast toast-${type}`;
+    
+    let icon = "ℹ️";
+    if (type === 'success') icon = "✅";
+    if (type === 'error') icon = "❌";
+    
+    toast.innerHTML = `
+        <span class="toast-icon">${icon}</span>
+        <span class="toast-message">${message}</span>
+    `;
+    
+    container.appendChild(toast);
+    
+    // Trigger transition
+    setTimeout(() => {
+        toast.classList.add("show");
+    }, 10);
+    
+    // Remove toast after 3.5 seconds
+    setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => {
+            toast.remove();
+        }, 400);
+    }, 3500);
+}
+
+// Local vote persistence helper
+let voteRecordedInDB = localStorage.getItem("voteRecordedInDB") === "true";
+
+function getDisplayVotes(projectId, dbVotes) {
+    let votes = dbVotes || 0;
+    if (hasVoted && votedProjectId === projectId && !voteRecordedInDB) {
+        votes += 1;
+    }
+    return votes;
+}
+
+// Function to check votes for a given user ID
+function checkUserVotes(uid) {
+    db.ref("votes/" + uid).once("value").then(snapshot => {
+        if (snapshot.exists()) {
+            hasVoted = true;
+            votedProjectId = snapshot.val();
+            localStorage.setItem("votedProjectId", votedProjectId);
+            localStorage.setItem("voteRecordedInDB", "true");
+            voteRecordedInDB = true;
+            updateVoteUI();
+            
+            // Re-render local displays to reflect synced votes
+            if (localProjects && Object.keys(localProjects).length > 0) {
+                renderProjects(localProjects);
+                renderLeaderboard(localProjects);
+            }
+        }
+    }).catch(err => {
+        console.warn("Could not check user votes in database:", err);
+    });
+}
+
+// Establish fallback UID synchronously immediately on page load
+let localUid = localStorage.getItem("localUserUid");
+if (!localUid) {
+    localUid = "user_" + Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    localStorage.setItem("localUserUid", localUid);
+}
+userUid = localUid;
+checkUserVotes(userUid);
+
+// Try anonymous authentication as background upgrade
+auth.signInAnonymously().then(userCredential => {
+    const officialUid = userCredential.user.uid;
+    if (officialUid !== userUid) {
+        userUid = officialUid;
+        checkUserVotes(userUid);
+    }
+}).catch(err => {
+    console.error("Auth error, keeping local fallback UID:", err);
+});
+
+// Load database projects with timeout/error resilience
+let projectsLoaded = false;
+
+const fallbackTimeout = setTimeout(() => {
+    if (!projectsLoaded) {
+        console.warn("Database projects load timed out, using local fallback.");
+        localProjects = defaultProjects;
+        renderProjects(defaultProjects);
+        renderLeaderboard(defaultProjects);
+        projectsLoaded = true;
+    }
+}, 1200);
+
+db.ref("projects").on("value", snapshot => {
+    clearTimeout(fallbackTimeout);
+    let dbProjects = snapshot.val() || {};
+    let projects = { ...defaultProjects, ...dbProjects };
+    localProjects = projects;
+    
+    // Check if all project IDs exist in the DOM
+    let allExist = true;
+    Object.keys(projects).forEach(id => {
+        if (!document.getElementById("btn-" + id)) {
+            allExist = false;
+        }
+    });
+
+    if (!projectsLoaded || !allExist) {
+        renderProjects(projects);
+        projectsLoaded = true;
+    } else {
+        // Just update votes on existing elements
+        Object.keys(projects).forEach(id => {
+            const votes = getDisplayVotes(id, projects[id].votes);
+            const countEl = document.getElementById("count-" + id);
+            if (countEl) {
+                countEl.innerHTML = `${votes} <span class="vote-text">صوت</span>`;
+            }
+        });
+        updateVoteUI();
+    }
+    renderLeaderboard(projects);
+}, error => {
+    clearTimeout(fallbackTimeout);
+    console.error("Database read failed, using local fallback:", error);
+    if (!projectsLoaded) {
+        localProjects = defaultProjects;
+        renderProjects(defaultProjects);
+        renderLeaderboard(defaultProjects);
+        projectsLoaded = true;
+    }
+});
+
+function getIssueClass(issue) {
+    const map = {
+        "التنمر": "c3",
+        "الضغط النفسي والقلق": "c2",
+        "العزلة الاجتماعية": "c1",
+        "ضعف الانتماء": "c6",
+        "ضعف المشاركة المجتمعية": "c5",
+        "التسرب المدرسي": "c4",
+        "التسرّب المدرسي": "c4"
+    };
+    return map[issue] || "c1";
+}
+
+function getIssueIcon(issue) {
+    const map = {
+        "التنمر": "🛡️",
+        "الضغط النفسي والقلق": "🧘",
+        "العزلة الاجتماعية": "🤝",
+        "ضعف الانتماء": "🌱",
+        "ضعف المشاركة المجتمعية": "🏛️",
+        "التسرب المدرسي": "📚",
+        "التسرّب المدرسي": "📚"
+    };
+    return map[issue] || "🤖";
+}
+
+function renderProjects(projectsObj) {
+    const grid = document.getElementById("projectsGrid");
+    grid.innerHTML = "";
+    
+    const projectIds = Object.keys(projectsObj);
+    
+    projectIds.forEach(id => {
+        const project = projectsObj[id];
+        const issue = project.issue || "أخرى";
+        const issueClass = getIssueClass(issue);
+        const icon = getIssueIcon(issue);
+        const votes = getDisplayVotes(id, project.votes);
+        
+        const card = document.createElement("div");
+        card.className = "project-card";
+        card.innerHTML = `
+            <div class="card-top ${issueClass}">
+                <span>${issue}</span>
+                <div class="card-icon">${icon}</div>
+            </div>
+            <div class="card-body">
+                <div class="audience">${project.target || ""}</div>
+                <h2>${project.title}</h2>
+                <p>${project.description}</p>
+                <div class="team" style="margin-bottom: 20px;">فريق العمل: ${project.team || ""}</div>
+                <div class="vote-count" id="count-${id}">${votes} <span class="vote-text">صوت</span></div>
+                <button class="btn vote-btn" id="btn-${id}" onclick="castVote('${id}')">👍 صوّت لهذا المشروع</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+    
+    updateVoteUI();
+}
+
+function renderLeaderboard(projectsObj) {
+    const leaderboardBox = document.getElementById("leaderboardBox");
+    leaderboardBox.innerHTML = "";
+    
+    const projectsArr = Object.keys(projectsObj).map(id => {
+        return { id, ...projectsObj[id] };
+    });
+    
+    // Sort descending by votes
+    projectsArr.sort((a, b) => (getDisplayVotes(b.id, b.votes)) - (getDisplayVotes(a.id, a.votes)));
+    
+    const top3 = projectsArr.slice(0, 3);
+    
+    // Display order: 2nd Place (Left), 1st Place (Center), 3rd Place (Right)
+    const displayRanks = [null, null, null];
+    if (top3[0]) displayRanks[1] = top3[0]; // Center
+    if (top3[1]) displayRanks[0] = top3[1]; // Left
+    if (top3[2]) displayRanks[2] = top3[2]; // Right
+    
+    displayRanks.forEach((project, idx) => {
+        if (!project) return;
+        
+        const rankNum = idx === 1 ? 1 : (idx === 0 ? 2 : 3);
+        const isCenter = rankNum === 1;
+        const medal = rankNum === 1 ? "🥇" : (rankNum === 2 ? "🥈" : "🥉");
+        const issue = project.issue || "أخرى";
+        const icon = getIssueIcon(issue);
+        const votes = getDisplayVotes(project.id, project.votes);
+        
+        const leaderCard = document.createElement("div");
+        leaderCard.className = `leader-card rank-${rankNum}`;
+        leaderCard.innerHTML = `
+            <div class="medal"></div>
+            <div class="leader-icon">${icon}</div>
+            <h3>${project.title}</h3>
+            <div class="category">${issue}</div>
+            <div class="votes">${votes}<br><span>إجمالي الأصوات</span></div>
+            ${isCenter ? '<div style="color: #d4af37; font-weight: bold; margin-top: 10px;">🏆 المشروع المتصدر</div>' : ''}
+        `;
+        
+        // Add content to medal
+        const medalDiv = leaderCard.querySelector(".medal");
+        medalDiv.textContent = medal;
+        
+        leaderboardBox.appendChild(leaderCard);
+    });
+}
+
+function handleVoteSuccess(projectId) {
+    hasVoted = true;
+    votedProjectId = projectId;
+    localStorage.setItem("votedProjectId", projectId);
+    
+    showToast("تم تسجيل تصويتك بنجاح! شكراً لمشاركتك.", "success");
+    
+    updateVoteUI();
+    renderProjects(localProjects);
+}
+
+function castVote(projectId) {
+    if (hasVoted) {
+        showToast("لقد قمت بالتصويت بالفعل!", "error");
+        return;
+    }
+    
+    // Check double vote locally
+    if (localStorage.getItem("votedProjectId")) {
+        hasVoted = true;
+        showToast("لقد قمت بالتصويت بالفعل!", "error");
+        updateVoteUI();
+        return;
+    }
+
+    const btn = document.getElementById("btn-" + projectId);
+    if(btn) {
+        btn.disabled = true;
+        btn.innerText = "جاري الحفظ...";
+    }
+
+    // Step 1: Save user vote record
+    db.ref("votes/" + userUid).set(projectId).then(() => {
+        // Step 2: Increment vote count
+        db.ref("projects/" + projectId + "/votes").transaction(currentVotes => {
+            return (currentVotes || 0) + 1;
+        }).then(() => {
+            localStorage.setItem("voteRecordedInDB", "true");
+            voteRecordedInDB = true;
+            handleVoteSuccess(projectId);
+        }).catch(err => {
+            console.error("Transaction failed, using local fallback:", err);
+            localStorage.setItem("voteRecordedInDB", "false");
+            voteRecordedInDB = false;
+            handleVoteSuccess(projectId);
+        });
+    }).catch(err => {
+        console.error("Voting failed in database, using local fallback:", err);
+        localStorage.setItem("voteRecordedInDB", "false");
+        voteRecordedInDB = false;
+        handleVoteSuccess(projectId);
+    });
+}
+
+function updateVoteUI() {
+    document.querySelectorAll(".vote-btn").forEach(button => {
+        const id = button.id.replace("btn-", "");
+        const votes = getDisplayVotes(id, localProjects[id] ? localProjects[id].votes : 0);
+        if (hasVoted) {
+            button.disabled = true;
+            if (id === votedProjectId) {
+                button.innerText = `صوتك ✓ (${votes})`;
+            } else {
+                button.innerText = `تم التصويت (${votes})`;
+            }
+        } else {
+            button.disabled = false;
+            button.innerText = `👍 صوّت لهذا المشروع (${votes})`;
+        }
+    });
+}
+</script>
+
+<div class="toast-container" id="toastContainer"></div>
+
+</body>
+</html>

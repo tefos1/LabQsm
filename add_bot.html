@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أضف مشروع الشات بوت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+body{margin:0;font-family:'Cairo',sans-serif;background-image:url('theme/pages.png');background-size:cover;background-position:center;background-attachment:fixed;min-height:100vh;color:#2f5f53}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:15px 50px;background:rgba(15,23,42,.75);backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.3);border-bottom:1px solid rgba(255,255,255,.1);position:sticky;top:0;z-index:1000}
+.nav-links{display:flex;gap:10px;list-style:none;margin:0;padding:0;flex-wrap:wrap;align-items:center}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,.85);font-size:1.1rem;font-weight:600;padding:10px 18px;border-radius:8px;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:0;height:3px;background:#00e5ff;transition:.3s;border-radius:3px}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,.08)}
+.nav-links a:hover::after,.nav-links a.active::after{width:60%;box-shadow:0 0 10px #00e5ff}
+.cta-button{text-decoration:none;background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:12px 35px;border-radius:12px;font-size:1.3rem;font-weight:700;box-shadow:0 4px 15px rgba(118,75,162,.4)}
+
+.page{width:90%;max-width:1450px;margin:0 auto;padding:70px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.info{text-align:right;padding-top:35px}
+.label{color:#c89c58;font-weight:900;display:inline-flex;align-items:center;gap:12px}
+.label::before{content:"";width:42px;height:3px;background:#c89c58;border-radius:10px}
+.info h1{font-size:4rem;line-height:1.25;color:#2f5f53;margin:20px 0}
+.info p{color:#5f6b65;font-size:1.15rem;line-height:2}
+.steps{margin-top:45px}
+.step{display:grid;grid-template-columns:55px 1fr;gap:18px;margin-bottom:30px}
+.num{width:45px;height:45px;border-radius:50%;border:2px solid #c89c58;color:#c89c58;display:flex;align-items:center;justify-content:center;font-weight:900}
+.step h3{margin:0 0 8px;color:#2f5f53}
+.step p{margin:0;font-size:.95rem;color:#5f6b65}
+
+.form-card{
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+.form-card h2{
+    margin: 0 0 5px;
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+.form-card .sub{
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;text-align:right}
+.field.full{grid-column:1 / -1}
+label{color:#c89c58;font-weight:700;margin-bottom:7px}
+input,select,textarea{
+    font-family:'Cairo',sans-serif;
+    background:rgba(15, 23, 42, 0.6);
+    border:1px solid rgba(255, 255, 255, 0.15);
+    border-radius:12px;
+    padding:14px;
+    color:#ffffff;
+    font-size:1rem;
+    outline:none;
+}
+input::placeholder, textarea::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+input:focus,select:focus,textarea:focus{
+    border-color:#c89c58;
+    box-shadow:0 0 0 3px rgba(200, 156, 88, 0.2);
+}
+textarea{min-height:95px;resize:vertical}
+button{
+    grid-column:1 / -1;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#d7ad49,#f0d36d);
+    color:#1f332d;
+    padding:16px;
+    font-family:'Cairo',sans-serif;
+    font-size:1.15rem;
+    font-weight:900;
+    cursor:pointer;
+    margin-top:10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(215, 173, 73, 0.3);
+}
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(215, 173, 73, 0.5);
+}
+.message{display:none;margin-top:18px;padding:14px;border-radius:14px;font-weight:800;text-align:center}
+.success{background:rgba(80,160,110,.18);color:#2f5f53}
+.error{background:rgba(190,70,70,.16);color:#8b2c2c}
+
+@media(max-width:992px){
+.navbar{flex-direction:column;padding:15px 20px}.nav-links{margin-bottom:20px;justify-content:center}
+.page{grid-template-columns:1fr}.info{text-align:center}.info h1{font-size:2.8rem}.form-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.cta-button{
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    width: 100%;
+    text-align: center;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="index.html">الصفحة الرئيسية</a></li>
+        <li><a href="about.html">عن المختبر</a></li>
+        <li><a href="goals.html">ألأهداف</a></li>
+        <li><a href="projects.html">المشاريع</a></li>
+        <li><a href="voting.html">التصويت</a></li>
+        <li><a href="try_bot.html">جرب البوت</a></li>
+        <li><a href="award.html">الجائزة</a></li>
+        <li><a href="supervision.html">الاشراف</a></li>
+    </ul>
+    <a href="add_bot.html" class="cta-button">أضف مشروع الشات بوت الخاص بك</a>
+</nav>
+
+<main class="page">
+
+<section class="form-card">
+    <h2>تقديم مشروع جديد</h2>
+    <p class="sub">أكمل جميع الحقول لنشر مشروع الشات بوت في معرض المختبر</p>
+
+    <form id="projectForm" class="form-grid">
+
+        <div class="field">
+            <label>عنوان المشروع *</label>
+            <input id="title" required placeholder="مثال: رفيق — مساند لكل طالب">
+        </div>
+
+        <div class="field">
+            <label>أسماء أعضاء الفريق *</label>
+            <input id="team" required placeholder="مثال: سارة أحمد، لينا خليل">
+        </div>
+
+        <div class="field">
+            <label>القضية الاجتماعية *</label>
+            <select id="issue" required>
+                <option value="">اختر القضية...</option>
+                <option>التنمر</option>
+                <option>الضغط النفسي والقلق</option>
+                <option>العزلة الاجتماعية</option>
+                <option>ضعف الانتماء</option>
+                <option>ضعف المشاركة المجتمعية</option>
+                <option>التسرب المدرسي</option>
+                <option>عنف الشباب</option>
+                <option>أخرى</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>الفئة المستهدفة *</label>
+            <input id="target" required placeholder="مثال: طلاب المرحلة الإعدادية">
+        </div>
+
+        <div class="field full">
+            <label>وصف مختصر *</label>
+            <textarea id="description" required placeholder="نظرة عامة على ما يفعله الروبوت وكيف يعالج القضية..."></textarea>
+        </div>
+
+        <div class="field full">
+            <label>هدف الشات بوت *</label>
+            <textarea id="goal" required placeholder="ما الهدف الاجتماعي أو التربوي الذي يحققه الروبوت؟"></textarea>
+        </div>
+
+        <div class="field full">
+            <label>مثال على حوار الشات بوت *</label>
+            <textarea id="dialogue" required placeholder="مستخدم: أشعر بالوحدة...&#10;روبوت: أسمعك جيدا..."></textarea>
+        </div>
+
+        <div class="field full">
+            <label>المبادرة المجتمعية *</label>
+            <textarea id="initiative" required placeholder="كيف سيطبق الروبوت في المجتمع؟"></textarea>
+        </div>
+
+        <div class="field">
+            <label>رابط الشات بوت *</label>
+            <input id="botLink" required placeholder="https://...">
+        </div>
+
+        <div class="field">
+            <label>صورة الغلاف رابط *</label>
+            <input id="coverImage" required placeholder="https://...">
+        </div>
+
+        <button type="submit" id="submitBtn">نشر المشروع في المعرض</button>
+    </form>
+
+    <div id="successMsg" class="message success">تم نشر المشروع بنجاح</div>
+    <div id="errorMsg" class="message error">حدث خطأ تأكد من تعبئة جميع الحقول</div>
+</section>
+
+<section class="info">
+    <div class="label">شارك مشروعك</div>
+    <h1>أضف مشروع الشات بوت الخاص بك</h1>
+    <p>انشر مشروعك في معرض المختبر وانضم إلى منظومة متنامية من الابتكار التربوي المجتمعي</p>
+
+    <div class="steps">
+        <div class="step">
+            <div class="num">١</div>
+            <div>
+                <h3>أكمل النموذج</h3>
+                <p>أدخل جميع تفاصيل مشروعك بما في ذلك أمثلة الحوار والمبادرة المجتمعية</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="num">٢</div>
+            <div>
+                <h3>نشر فوري</h3>
+                <p>يظهر مشروعك في المعرض فور الإرسال ويصبح متاحا للتصويت</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="num">٣</div>
+            <div>
+                <h3>عرض في يوم الذكاء الاصطناعي</h3>
+                <p>المشاريع تعرض في الفعالية السنوية أمام أكثر من ١٠٠٠ زائر</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDLsHL4y1o2Ba6tWSipYLewoFJCU9Xjyyc",
+  authDomain: "labqsm-8ab5e.firebaseapp.com",
+  databaseURL: "https://labqsm-8ab5e-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "labqsm-8ab5e",
+  storageBucket: "labqsm-8ab5e.firebasestorage.app",
+  messagingSenderId: "135330232938",
+  appId: "1:135330232938:web:7e764c743bf49e97f86813",
+  measurementId: "G-S25T2PN52R"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+const form = document.getElementById("projectForm");
+const successMsg = document.getElementById("successMsg");
+const errorMsg = document.getElementById("errorMsg");
+const submitBtn = document.getElementById("submitBtn");
+
+function clean(value){
+    return value.trim();
+}
+
+form.addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    successMsg.style.display = "none";
+    errorMsg.style.display = "none";
+
+    const project = {
+        title: clean(document.getElementById("title").value),
+        team: clean(document.getElementById("team").value),
+        issue: clean(document.getElementById("issue").value),
+        target: clean(document.getElementById("target").value),
+        description: clean(document.getElementById("description").value),
+        goal: clean(document.getElementById("goal").value),
+        dialogue: clean(document.getElementById("dialogue").value),
+        initiative: clean(document.getElementById("initiative").value),
+        botLink: clean(document.getElementById("botLink").value),
+        coverImage: clean(document.getElementById("coverImage").value),
+        votes: 0,
+        createdAt: Date.now()
+    };
+
+    const requiredFields = Object.values(project).filter(v => typeof v === "string");
+
+    if(requiredFields.some(v => v.length === 0)){
+        errorMsg.style.display = "block";
+        return;
+    }
+
+    try{
+        submitBtn.disabled = true;
+        submitBtn.textContent = "جاري النشر...";
+
+        await db.ref("projects").push(project);
+
+        successMsg.style.display = "block";
+        form.reset();
+
+        setTimeout(() => {
+            window.location.href = "projects.html";
+        }, 1500);
+
+    }catch(error){
+        console.error(error);
+        errorMsg.style.display = "block";
+    }finally{
+        submitBtn.disabled = false;
+        submitBtn.textContent = "نشر المشروع في المعرض";
+    }
+});
+</script>
+
+</body>
+</html>
